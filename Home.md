@@ -314,8 +314,6 @@ If you there are authentication issues you might try:
     kxlist -p
     voms-proxy-init --rfc --voms=fermilab:/fermilab/nova/Role=Analysis --noregen
 
-## [Muon Monitor Simulations and Muon Monitor Working Team](Muon-Monitor-Working-Team)
-
 ## Resources
 
 ### NuMI Beamline

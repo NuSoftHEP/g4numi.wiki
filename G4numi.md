@@ -1,6 +1,4 @@
-{{toc}}
 
-# g4numi
 
 The `g4numi` code consists of code to build a representation of the NuMI
 beamline geometry and interface it with the Geant4 physics tools. The
