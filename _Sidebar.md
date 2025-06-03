@@ -2,7 +2,7 @@
 * [Getting Started](A-newcomers-guide)
 * [Access to the Repository](Access-to-the-repository)
 * [How to Build and Run g4numi](How-to-build-and-run-the-main-modern-g4-branch)
-* [About g4numi](../../g4numi/tree/main/README)
+* [About g4numi](../../g4numi/tree/main/README.md)
 * [ACNET Variables](ACNET-Variables)
 * [Geometry with G4StandAlone](Geometry-with-G4StandAlone)
 * [Plugins](https://github.com/Netflix/Hystrix/wiki/Plugins)
