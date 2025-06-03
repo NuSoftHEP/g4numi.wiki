@@ -5,6 +5,7 @@ This area is devoted to work on the simulation of the NuMI Beamline.
 This wiki should serve to facilitate those efforts by documenting how to
 get, configure and run the code.
 
+- [NuMI Beam Simulations](#numi-beam-simulations)
   - [Simulation Modules](#simulation-modules)
   - [Data Products](#data-products)
     - [Naming Convention](#naming-convention)
@@ -23,7 +24,6 @@ get, configure and run the code.
       - [Drawings Database **Note: not available from offsite…**](#drawings-database-note-not-available-from-offsite)
       - [Other Drawing Sources](#other-drawing-sources)
       - [Other Documentation](#other-documentation)
-  - [Task List](#task-list)
 
 ## Simulation Modules
 
@@ -68,7 +68,7 @@ will be mn000z200i.
 
 ### Files, Files, Files
 
-[Locations of shared files](Locations_of_shared_files)
+[Locations of shared files](Locations-of-shared-files)
 
 ## NuMI-X code repositories - git
 
@@ -314,7 +314,7 @@ If you there are authentication issues you might try:
     kxlist -p
     voms-proxy-init --rfc --voms=fermilab:/fermilab/nova/Role=Analysis --noregen
 
-## [Muon Monitor Simulations and Muon Monitor Working Team](Muon_Monitor_Working_Team)
+## [Muon Monitor Simulations and Muon Monitor Working Team](Muon-Monitor-Working-Team)
 
 ## Resources
 
@@ -334,9 +334,9 @@ search string. If you have a drawing number try that; otherwise try
 strings involving names such as “numi” and “horn”, etc. \[VPN in to
 access\]
 
-[Table of document numbers in the drawings database](Table_of_document_numbers_in_the_drawings_database)
+[Table of document numbers in the drawings database](Table-of-document-numbers-in-the-drawings-database)
 
-#### [Other Drawing Sources](Other_Drawing_Sources)
+#### [Other Drawing Sources](Other-Drawing-Sources)
 
 #### Other Documentation
 
