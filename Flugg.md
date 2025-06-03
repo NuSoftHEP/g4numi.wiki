@@ -1,6 +1,5 @@
-{{toc}}
-
-# Flugg
+- [building procedure](#building-procedure)
+- [Documentation](#documentation)
 
 [FLUKA](http://www.fluka.org/fluka.php) is a general purpose tool for
 calculations of particle transport and interactions with matter, similar

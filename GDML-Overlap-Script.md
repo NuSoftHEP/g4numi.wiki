@@ -1,5 +1,3 @@
-# GDML Overlap Script
-
 The script in [numix-docdb
 52](http://numix-docdb.fnal.gov:8080/cgi-bin/ShowDocument?docid=52) can
 be used to find and inspect the overlaps found in the GDML geometry file

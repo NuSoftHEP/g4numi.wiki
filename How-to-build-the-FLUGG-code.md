@@ -1,10 +1,19 @@
-{{toc}}
+- [How to build the FLUGG code](#how-to-build-the-flugg-code)
+  - [Building the `proto2-numix` branch `flugg` executable:](#building-the-proto2-numix-branch-flugg-executable)
+    - [Modifying the code and rebuilding](#modifying-the-code-and-rebuilding)
+    - [Tags](#tags)
+  - [Running the code](#running-the-code)
+  - [Dealing with Failures](#dealing-with-failures)
+  - [FLUKA FLUGG combinations known to work](#fluka-flugg-combinations-known-to-work)
+    - [A word about compilers and fluka/flugg](#a-word-about-compilers-and-flukaflugg)
+    - [Peanut](#peanut)
+  - [Yet older instructions](#yet-older-instructions)
 
 [FLUKA](http://www.fluka.org/fluka.php) is a general purpose tool for
 calculations of particle transport and interactions with matter, similar
 to GEANT3 or Geant4. It is available for free to HEP, but under a highly
 [restrictive](http://www.fluka.org/fluka.php?id=FLUKASingle-UserLicenseAgreementFAQ&mm2=3)
-[license](http://www.fluka.org/fluka.php?id=license&mm2=3) . The code is
+[license](http://www.fluka.org/fluka.php?id=license&mm2=3). The code is
 *not* open source and the bulk of the program comes pre-compiled
 (currently Linux 32-bit w/ gcc3+g77, and 64-bit w/ gcc4+gfortran). Each
 version of the library also comes with a “timebomb” that prevents the
@@ -20,7 +29,7 @@ to FLUKA to interface to Geant4 geometry.
 <div style="font-size:125%; px;color:red;">
 
 Have you checked that you have permission to
-\[\[Access_to_the_repository\|access the repository\]\]?
+[Access the repository](Access-to-the-repository)?
 
 </div>
 
@@ -43,7 +52,7 @@ built for either on or the other
 
 Initial checkout and directory creation:
 
-    <code class="ruby">
+
       export EXPT=nova
 
       export FPKGS=/$EXPT/app/users/$USER/flugg_work_area
@@ -52,7 +61,7 @@ Initial checkout and directory creation:
 
       export NUMI_BEAM_SIM_CVS=:ext:p-numi-beam-sim@cdcvs.fnal.gov/cvs/projects/numi-beam-sim
       cvs -d${NUMI_BEAM_SIM_CVS} checkout -r proto2-numix flugg_scripts    # for now use this branch
-    </code>
+
 
 One can then use the `create_flugg_version.sh` script to build a
 consistent numi flugg setup.

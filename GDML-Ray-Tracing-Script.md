@@ -1,5 +1,3 @@
-# GDML Ray Tracing Script
-
 The script in [numix-docdb
 53](http://numix-docdb.fnal.gov/cgi-bin/ShowDocument?docid=53) allows
 the user to trace a ray through a GDML geometry file. The script outputs

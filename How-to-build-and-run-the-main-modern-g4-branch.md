@@ -1,6 +1,13 @@
-{{toc}}
+- [Getting started for each sub-task](#getting-started-for-each-sub-task)
+- [Initial setup to build](#initial-setup-to-build)
+- [Building the code](#building-the-code)
+- [Setting up to run locally](#setting-up-to-run-locally)
+- [Setting up to submit to the grid](#setting-up-to-submit-to-the-grid)
+- [Submitting jobs to the grid](#submitting-jobs-to-the-grid)
+- [Alternative login and work areas](#alternative-login-and-work-areas)
+    - [numix node `/nusoft/app/users/numix` area](#numix-node-nusoftappusersnumix-area)
+    - [nova node `/exp/nova/app/users` area](#nova-node-expnovaappusers-area)
 
-# How to build and run the `main_modern_g4` branch
 
 The `main_modern_g4` branch is based on `main_use_cmake` branch with
 changes to (a) fill the momenta as the particle was just before the

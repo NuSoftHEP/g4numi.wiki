@@ -1,6 +1,7 @@
-{{toc}}
-
-# Access to the repository
+- [Checking out the code from CVS](#checking-out-the-code-from-cvs)
+  - [Empty directories](#empty-directories)
+  - [Comparing the code to the old repository](#comparing-the-code-to-the-old-repository)
+  - [Problems?](#problems)
 
 Are you in the “NuMI Beam” redmine group list? See the member list on
 https://cdcvs.fnal.gov/redmine/projects/numi-beam  

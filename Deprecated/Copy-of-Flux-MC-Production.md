@@ -1,5 +1,3 @@
-# Copy of Flux MC Production
-
 # Flux MC Production
 
 This page has instructions for running g4numi on the grid. It also has

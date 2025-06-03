@@ -17,7 +17,6 @@ get, configure and run the code.
     - [Building enough so that geometry can be extracted to GDML file](#building-enough-so-that-geometry-can-be-extracted-to-gdml-file)
   - [Processing output files](#processing-output-files)
     - [hints for using files on PNFS](#hints-for-using-files-on-pnfs)
-  - [Muon Monitor Simulations and Muon Monitor Working Team](#muon-monitor-simulations-and-muon-monitor-working-team)
   - [Resources](#resources)
     - [NuMI Beamline](#numi-beamline)
       - [NuMI Technical Design Handbook](#numi-technical-design-handbook)

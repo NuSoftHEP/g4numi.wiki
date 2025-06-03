@@ -1,9 +1,7 @@
-# Geometry with G4StandAlone
-
-  - [Old info](#old-info)
-  - [New Instructions](#new-instructions)
-      - [Checking out G4StandAlone on Mac OS X note](#checking-out-g4standalone-on-mac-os-x-note)
-      - [Checking out G4StandAlone with commit privs](#checking-out-g4standalone-with-commit-privs)
+- [Old info](#old-info)
+- [New Instructions](#new-instructions)
+    - [Checking out G4StandAlone on Mac OS X note](#checking-out-g4standalone-on-mac-os-x-note)
+    - [Checking out G4StandAlone with commit privs](#checking-out-g4standalone-with-commit-privs)
 
 The geometry used for both `g4numi` and `flugg` starts with code
 designed to construct a representation of the geometry in G4 form in

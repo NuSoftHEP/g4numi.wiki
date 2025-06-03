@@ -1,5 +1,3 @@
-# ACNET Variables
-
 Table of ACNET device names relevant to the NuMI muon monitors.
 
 <table>

@@ -1,4 +1,4 @@
-* [Home](wiki)
+* [Home](Home)
 * [Getting Started](A-newcomers-guide)
 * [Access to the Repository](Access-to-the-repository)
 * [How to Build and Run g4numi](How-to-build-and-run-the-main-modern-g4-branch)
