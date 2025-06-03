@@ -5,7 +5,6 @@
 * [About g4numi](../../g4numi/tree/main/README.md)
 * [ACNET Variables](ACNET-Variables)
 * [Geometry with G4StandAlone](Geometry-with-G4StandAlone)
-* [Plugins](https://github.com/Netflix/Hystrix/wiki/Plugins)
 * [Muon Monitor Simulations](Muon-Monitor-Simulations)
 * [Muon Monitor Working Team](Muon-Monitor-Working-Team)
 * [Muon Monitors with g4numi](Muon-Monitors-g4numi)
