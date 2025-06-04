@@ -1,5 +1,4 @@
 ## Contents
-- [Contents](#contents)
 - [Why use main\_modern\_g4?](#why-use-main_modern_g4)
 - [Build the code](#build-the-code)
   - [Setup your environment](#setup-your-environment)

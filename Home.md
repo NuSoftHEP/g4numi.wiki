@@ -1,4 +1,5 @@
 ## Contents
+- [Contents](#contents)
 - [NuMI Beam Simulations](#numi-beam-simulations)
 - [Simulation Modules](#simulation-modules)
 - [Data Products](#data-products)
