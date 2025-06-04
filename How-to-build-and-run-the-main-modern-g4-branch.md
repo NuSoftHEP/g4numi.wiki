@@ -1,5 +1,5 @@
 ## Contents
-
+- [Contents](#contents)
 - [Why use main\_modern\_g4?](#why-use-main_modern_g4)
 - [Build the code](#build-the-code)
   - [Setup your environment](#setup-your-environment)
@@ -8,10 +8,14 @@
 - [Use the code](#use-the-code)
   - [Setting up to run locally](#setting-up-to-run-locally)
   - [Setting up to submit to the grid](#setting-up-to-submit-to-the-grid)
-  - [Submitting jobs to the grid](#submitting-jobs-to-the-grid)
+  - [Submitting jobs to the grid on numix](#submitting-jobs-to-the-grid-on-numix)
 - [Alternative login and work areas](#alternative-login-and-work-areas)
   - [numix node `/nusoft/app/users/numix` area](#numix-node-nusoftappusersnumix-area)
   - [nova node `/exp/nova/app/users` area](#nova-node-expnovaappusers-area)
+    - [g4numi on AL9 with spack (geant4 11.3.0 only)](#g4numi-on-al9-with-spack-geant4-1130-only)
+    - [Submitting jobs to the grid with AL9 g4numi](#submitting-jobs-to-the-grid-with-al9-g4numi)
+    - [g4numi in SL7 container](#g4numi-in-sl7-container)
+    - [Submitting jobs to the grid with SL7 g4numi](#submitting-jobs-to-the-grid-with-sl7-g4numi)
 
 ## Why use main_modern_g4?
 
@@ -134,9 +138,9 @@ will live in PNFS, and ensure the output directory also exists in PNFS.
     # setup output dir
     mkdir -p $OUTDIR
 
-### Submitting jobs to the grid
+### Submitting jobs to the grid on numix
 
-The `.ProcessG4NuMI_localprod.py` script will make a tarball of the
+The `ProcessG4NuMI_localprod.py` script will make a tarball of the
 `local_products` UPS area, and put that, the job script and the
 `g4numi.mac` file in a subdir of `grid_cache` on PFNS for fetching from
 the grid node.  
@@ -166,18 +170,79 @@ differences are important for both the build and running of the software.
 
     ssh numixgpvm01.fnal.gov
     ...
+    export PROJECT=g4numi_modern_g4
     cd /nusoft/app/users/numix/$USER
     export TOP=`pwd`
     export WORKPATH=${TOP}/${PROJECT}
     export EXPERIMENT=numix
     export JOBSUB_GROUP=fermilab
+    # setup a number of UPS areas located in CVMFS space
+    source /cvmfs/fermilab.opensciencegrid.org/products/genie/bootstrap_genie_ups.sh
+
+    # define where output file will go for grid jobs
+    export OUTDIR=/pnfs/${EXPERIMENT}/scratch/users/${USER}/${PROJECT}
 
 ### nova node `/exp/nova/app/users` area
 
+The NOvA gpvms have moved from SL7 to AL9. We have a version of 
+g4numi that can be loaded using the spack tool, although there is no 
+option to choose which version of geant4 to use. It is only built 
+against geant4 11.3.0. If you want to use geant4 with an earlier 
+version of geant4, you will have to use the SL7 container on the 
+gpvms and follow the build instructions above.
+
+#### g4numi on AL9 with spack (geant4 11.3.0 only)
+
+    # logon to nova gpvm (we use 01 as an example, but could be any)
     ssh novagpvm01.fnal.gov
-    ...
+    # source nova setup scripts
+    source /cvmfs/nova.opensciencegrid.org/novasoft/slf7/novasoft/setup/setup_nova.sh
+    # the spack environment should now be active
+    spack load g4numi
+
+#### Submitting jobs to the grid with AL9 g4numi
+
+TODO
+
+#### g4numi in SL7 container
+
+Follow the build instructions at the top of this page, but use the 
+environment setup below.
+
+    # logon to nova gpvm (we use 01 as an example, but could be any)
+    ssh novagpvm01.fnal.gov
+    export PROJECT=g4numi_modern_g4
+    source /cvmfs/nova.opensciencegrid.org/novasoft/slf7/novasoft/setup/setup_nova.sh
+    # setup SL7 container tools
+    spack load nova-grid-utils
+    # enter SL7 container
+    sl7-nova
+    # setup environment
     cd /exp/nova/app/users/$USER
     export TOP=`pwd`
     export WORKPATH=${TOP}/${PROJECT}
     export EXPERIMENT=nova
     export JOBSUB_GROUP=nova
+    # setup a number of UPS areas located in CVMFS space
+    source /cvmfs/fermilab.opensciencegrid.org/products/genie/bootstrap_genie_ups.sh
+
+    # define where output file will go for grid jobs
+    export OUTDIR=/pnfs/${EXPERIMENT}/scratch/users/${USER}/${PROJECT}
+
+#### Submitting jobs to the grid with SL7 g4numi
+
+If you built g4numi in an SL7 container, you will have to adjust the job submission scripts of g4numi to use the SL7 container.
+
+    # logon to nova gpvm (we use 01 as an example, but could be any)
+    ssh novagpvm01.fnal.gov
+    source /cvmfs/nova.opensciencegrid.org/novasoft/slf7/novasoft/setup/setup_nova.sh
+    spack load nova-grid-utils
+    cd $WORKSPACE/g4numi
+    export JOBSUB_GROUP=nova
+    export EXPERIMENT=nova
+    htgettoken -a htvaultprod.fnal.gov -i $JOBSUB_GROUP
+    # go to the website given from above command and complete authentication
+    export JOBSUB_AUTH_METHODS="proxy,token"
+    # before running command below, replace --OS=SL7 option in $WORKPATH/g4numi/ProcessG4NuMI_localprod.py with '"--singularity-image /cvmfs/singularity.opensciencegrid.org/fermilab/fnal-wn-sl7:latest "'
+    python ProcessG4NuMI_localprod.py --pot <desired POT> --outdir $OUTDIR --beamconfig me000z200i --n_jobs <desired njobs> --run <run number>
+

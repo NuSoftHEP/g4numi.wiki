@@ -1,6 +1,4 @@
 ## Contents
-
-- [Contents](#contents)
 - [Personnel](#personnel)
 - [Charge](#charge)
 - [Tasks](#tasks)

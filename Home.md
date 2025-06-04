@@ -1,5 +1,4 @@
 ## Contents
-
 - [NuMI Beam Simulations](#numi-beam-simulations)
 - [Simulation Modules](#simulation-modules)
 - [Data Products](#data-products)
@@ -11,7 +10,6 @@
   - [NuMI Beamline](#numi-beamline)
     - [NuMI Technical Design Handbook](#numi-technical-design-handbook)
     - [Drawings Database **Note: not available from offsite…**](#drawings-database-note-not-available-from-offsite)
-    - [Other Drawing Sources](#other-drawing-sources)
     - [Other Documentation](#other-documentation)
 
 ## NuMI Beam Simulations
