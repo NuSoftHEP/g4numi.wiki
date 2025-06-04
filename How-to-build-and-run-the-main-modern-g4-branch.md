@@ -1,19 +1,26 @@
-- [Getting started for each sub-task](#getting-started-for-each-sub-task)
-- [Initial setup to build](#initial-setup-to-build)
-- [Building the code](#building-the-code)
-- [Setting up to run locally](#setting-up-to-run-locally)
-- [Setting up to submit to the grid](#setting-up-to-submit-to-the-grid)
-- [Submitting jobs to the grid](#submitting-jobs-to-the-grid)
-- [Alternative login and work areas](#alternative-login-and-work-areas)
-    - [numix node `/nusoft/app/users/numix` area](#numix-node-nusoftappusersnumix-area)
-    - [nova node `/exp/nova/app/users` area](#nova-node-expnovaappusers-area)
+## Contents
 
+- [Why use main\_modern\_g4?](#why-use-main_modern_g4)
+- [Build the code](#build-the-code)
+  - [Setup your environment](#setup-your-environment)
+  - [Initial setup to build](#initial-setup-to-build)
+  - [Building the code](#building-the-code)
+- [Use the code](#use-the-code)
+  - [Setting up to run locally](#setting-up-to-run-locally)
+  - [Setting up to submit to the grid](#setting-up-to-submit-to-the-grid)
+  - [Submitting jobs to the grid](#submitting-jobs-to-the-grid)
+- [Alternative login and work areas](#alternative-login-and-work-areas)
+  - [numix node `/nusoft/app/users/numix` area](#numix-node-nusoftappusersnumix-area)
+  - [nova node `/exp/nova/app/users` area](#nova-node-expnovaappusers-area)
+
+## Why use main_modern_g4?
 
 The `main_modern_g4` branch is based on `main_use_cmake` branch with
 changes to (a) fill the momenta as the particle was just before the
 interaction and (b) the struck nucleus, for PPFX without the need for a
-modified version of Geant4 (`MinervaElementIterator`). This code also
-allows `g4numi` to select an alternative physics list (default
+modified version of Geant4 (`MinervaElementIterator`).
+
+This code also allows `g4numi` to select an alternative physics list (default
 `FTFP_BERT`) by supplying a 2nd argument to the command (beyond the
 `.mac` file). This `dkmeta` data object will reflect the version of
 Geant4 and the base version of the physics list actually used (rather
@@ -23,17 +30,27 @@ product for the `Dk2Nu` data structures rather than using an internal
 `/NuMI/output/GDMLref <bool>` and `/NuMI/output/writeGDML <filename>`
 commands.
 
-As the original branch indicates this build uses `cmake` as part of the
+As the original branch indicates, this build uses `cmake` as part of the
 build system. It also installs into a UPS `local_products` structure.
 
-## Getting started for each sub-task
+It's come to the point where `main_modern_g4` is essentially the `main`
+branch of the repository, as the non-cmake build of g4numi has become 
+obsolete. At some point in time we will rename `main_modern_g4` to simply 
+`main`, but that time is not now...
+
+## Build the code
+
+### Setup your environment
 
 Assign the name of the working area, `$PROJECT`, based on your task
 
 Here we’re using the branch name as a generic case and we’re assuming
 that one is using the `numixgpvm01` node to do the work and the work
-directory is in one’s home area. See the end of this page for changes if
-using a `/nusoft/app/users/numix` or one of the `novagpvmXX` nodes.
+directory is in one’s home area. 
+<div style="font-size:125%; px;color:red;">
+See the end of this page for changes if using a novagpvm node.
+</div>
+<br>
 
     ssh numixgpvm01.fnal.gov
 
@@ -58,14 +75,14 @@ using a `/nusoft/app/users/numix` or one of the `novagpvmXX` nodes.
     # define where output file will go for grid jobs
     export OUTDIR=/pnfs/${EXPERIMENT}/scratch/users/${USER}/${PROJECT}
 
-## Initial setup to build
+### Initial setup to build
 
     # make the work area
     mkdir -p $WORKPATH
     cd $WORKPATH
 
     # get the code and the right branch
-    git clone ssh://p-numi-beam-sim@cdcvs.fnal.gov/cvs/projects/numi-beam-sim-g4numi g4numi
+    git clone git@github.com:NuSoftHEP/g4numi.git g4numi
     cd g4numi
     git checkout main_modern_g4
 
@@ -75,44 +92,38 @@ using a `/nusoft/app/users/numix` or one of the `novagpvmXX` nodes.
     mkdir local_products
 
     # make local_products a viable UPS area, by supplying the magic subdir and files
-    cp -va /grid/fermiapp/products/genie/local/.upsfiles local_products
+    cp -va /cvmfs/dune.opensciencegrid.org/products/dune/.upsfiles local_products
 
-## Building the code
+### Building the code
 
     cd $WORKPATH
-
     cd g4numi_build
-
+    setup ninja v1_10_2
     source ../g4numi/ups/setup_for_development -d
 
-    setup ninja v1_10_2
+    # add the install area to the UPS areas 
+    export PRODUCTS=${PRODUCTS}:${WORKPATH}/local_products
+
+    buildtool -I ../local_products -bti -j16 --generator ninja
+
+g4numi should now be built as a UPS product.
+
+## Use the code
+
+### Setting up to run locally
+
+You will need to setup your environment to use the newly built g4numi UPS product.
 
     # add the install area to the UPS areas 
     export PRODUCTS=${PRODUCTS}:${WORKPATH}/local_products
 
-    buildtool -i -I ../local_products --generator ninja
-
-    # at this point the install version should be a viable UPS product
+    # at this point the install version should be a viable UPS product. The command below should output the configuration of the product
     ups list -aK+ g4numi dev
 
-    # the qualifier (-q flag) might differ ... see above
+    # the qualifier (-q flag) might differ ... see output from above command
     setup g4numi dev -q e19:debug
 
-    which g4numi
-    # ~/g4numi_modern_g4/local_products/g4numi/dev/slf7.x86_64.e19.debug/bin/g4numi
-
-## Setting up to run locally
-
-    # add the install area to the UPS areas 
-    export PRODUCTS=${PRODUCTS}:${WORKPATH}/local_products
-
-    # at this point the install version should be a viable UPS product
-    ups list -aK+ g4numi dev
-
-    # the qualifier (-q flag) might differ ... see above
-    setup g4numi dev -q e19:debug
-
-## Setting up to submit to the grid
+### Setting up to submit to the grid
 
 For this we must create an area where the `.mac`, job script and tarball
 will live in PNFS, and ensure the output directory also exists in PNFS.
@@ -123,7 +134,7 @@ will live in PNFS, and ensure the output directory also exists in PNFS.
     # setup output dir
     mkdir -p $OUTDIR
 
-## Submitting jobs to the grid
+### Submitting jobs to the grid
 
 The `.ProcessG4NuMI_localprod.py` script will make a tarball of the
 `local_products` UPS area, and put that, the job script and the
@@ -147,7 +158,11 @@ below).
 
 ## Alternative login and work areas
 
-#### numix node `/nusoft/app/users/numix` area
+The above setup is slightly different depending on which work area you are using. 
+See below for the differences when on a numix node or on a nova node. These 
+differences are important for both the build and running of the software.
+
+### numix node `/nusoft/app/users/numix` area
 
     ssh numixgpvm01.fnal.gov
     ...
@@ -157,7 +172,7 @@ below).
     export EXPERIMENT=numix
     export JOBSUB_GROUP=fermilab
 
-#### nova node `/exp/nova/app/users` area
+### nova node `/exp/nova/app/users` area
 
     ssh novagpvm01.fnal.gov
     ...

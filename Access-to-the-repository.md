@@ -1,17 +1,30 @@
-- [Checking out the code from CVS](#checking-out-the-code-from-cvs)
+## Contents
+- [Access to the modern code](#access-to-the-modern-code)
+- [Access to the older redmine code](#access-to-the-older-redmine-code)
+- [Checking out the code from the old CVS repository](#checking-out-the-code-from-the-old-cvs-repository)
   - [Empty directories](#empty-directories)
-  - [Comparing the code to the old repository](#comparing-the-code-to-the-old-repository)
+  - [Comparing the code to the old numisoft repository](#comparing-the-code-to-the-old-numisoft-repository)
   - [Problems?](#problems)
 
-Are you in the “NuMI Beam” redmine group list? See the member list on
+## Access to the modern code
+
+Congratulations, you already have access to the modern g4numi code that is
+stored on github! The github repository has public visibility and anyone can 
+clone and use the code and see this wiki. See [this page](how-to-build-and-run-in-main-modern-g4) 
+for instructions on how to get, build and run the github code.
+
+## Access to the older redmine code
+
+If you want access to the older code (flugg, G4StandAlone etc.), there are a few more hoops to jump through.
+
+You need to be in the “NuMI Beam” redmine group list. See the member list on
 https://cdcvs.fnal.gov/redmine/projects/numi-beam  
 Not there? See
 https://cdcvs.fnal.gov/redmine/projects/numi-beam/wiki/Wiki
 
-# Checking out the code from CVS
+## Checking out the code from the old CVS repository
 
-What was `numisoft` is now `numi-beam-sim`
-
+This is a very old version of the software and very old instructions. Here be dragons.
      
     export NUMI_BEAM_SIM_CVS=:ext:p-numi-beam-sim@cdcvs.fnal.gov/cvs/projects/numi-beam-sim 
     cvs -d ${NUMI_BEAM_SIM_CVS} checkout numi-beam-sim 
@@ -36,7 +49,7 @@ allow one to rename the top of the hierarchy at checkout time, so
     cvs -d ${NUMI_BEAM_SIM_CVS} checkout -r nova numi-beam-sim 
     mv numi-beam-sim numi-beam-sim-nova 
 
-## Empty directories
+### Empty directories
 
 This CVS checkout procedure might prune away empty directories. If you
 need/desire those directories, then you might do something like:
@@ -50,7 +63,7 @@ need/desire those directories, then you might do something like:
     # -P would prune empty directories 
     cd .. 
 
-## Comparing the code to the old repository
+### Comparing the code to the old numisoft repository
 
 Assuming you’ve have an old copy (say the nova version from nusoft cvs)
 at `nova_numisoft` you can compare the head of the nova branch to the
@@ -71,9 +84,9 @@ substitutions (since version \#s changed), that is lines like:
     --- 
     > // $Id: NumiNuWeight.hh,v 1.3 2009/09/24 16:43:38 martens Exp $ 
 
-## Problems?
+### Problems?
 
-Ah, can’t get the checkout to work … are you in the “NuMI Beam” redmine
+Ah, can’t get the cvs checkout to work … are you in the “NuMI Beam” redmine
 group list? See the member list on
 https://cdcvs.fnal.gov/redmine/projects/numi-beam
 

@@ -1,6 +1,11 @@
-# Muon Monitor Simulations
+- [ACNET Variables](#acnet-variables)
+- [Instructions for Plotting Muon Monitor Data](#instructions-for-plotting-muon-monitor-data)
+  - [Utilizing MINOS Data Files](#utilizing-minos-data-files)
+  - [Utilizing Data from ifdb](#utilizing-data-from-ifdb)
 
-## \[\[ACNET Variables\]\]
+## ACNET Variables
+
+Find the different ACNET variable names and descriptions [here](ACNET-Variables).
 
 ## Instructions for Plotting Muon Monitor Data
 

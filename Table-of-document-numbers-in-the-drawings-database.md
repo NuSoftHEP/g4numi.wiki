@@ -1,5 +1,3 @@
-# Table of document numbers in the drawings database
-
 To access documents in this list:
 
 - Follow the external link to the [Drawings
@@ -15,9 +13,8 @@ Note that many of the drawings have a table which contain drawing
 numbers to related drawings with greater details. Drawings should
 roughly be sorted by direction along the beam.
 
-|  |  |  |
-|----|----|----|
 | Drawing Number | Drawing Contents | Description/Notes |
+|----|----|----|
 | 363028 | LE Target Hall and Horn 1 | Revision G is most recent. |
 | 437430 | LE Target Assembly |  |
 | 433790 (PPD Drawings) | ME Target Fin Assembly |  |

@@ -1,5 +1,3 @@
-# Muon Monitors g4numi
-
 This is a living document originally intended for personal use, so there
 may be some rough edges and room for improvement, but hopefully this
 will help anyone interested in this work skip past my original

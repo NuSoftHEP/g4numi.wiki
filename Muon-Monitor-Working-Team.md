@@ -1,9 +1,17 @@
-# Muon Monitor Working Team
+## Contents
+
+- [Contents](#contents)
+- [Personnel](#personnel)
+- [Charge](#charge)
+- [Tasks](#tasks)
+- [Muon Monitor group meetings](#muon-monitor-group-meetings)
+- [Documentation for the Hadron and Muon Monitors](#documentation-for-the-hadron-and-muon-monitors)
+- [Relevant links](#relevant-links)
+- [References](#references)
 
 Note: the original document by Katsuya is on Google Docs along with the
-other relevant documents that were moved here:
-https://drive.google.com/open?id=12rbxllWXkfZZZ72904pBhffTL6V3ookY,
-relevant people have edit access it if need be. However, moving forward
+other relevant documents that were moved [here](https://drive.google.com/open?id=12rbxllWXkfZZZ72904pBhffTL6V3ookY).
+Relevant people have edit access to it if need be. However, moving forward
 it would be better to make all the changes directly to this Wiki page if
 possible.
 
@@ -61,9 +69,11 @@ beam issues.
 
 Zoom meeting ID: https://fnal.zoom.us/j/5845878063.
 
-# \[\[Muon Monitor group meetings\]\]
+## Muon Monitor group meetings
 
-# Documentation for the Hadron and Muon Monitors
+Meeting info can be found [here](https://cdcvs.fnal.gov/redmine/projects/numi-beam-muon-mon/wiki/Muon_Monitor_group_meetings)
+
+## Documentation for the Hadron and Muon Monitors
 
 attachment:ChannelMapping.pdf - There are several different indices for
 the hadron and muon monitor electronics and physical chamber locations,
@@ -115,7 +125,7 @@ scan for FY19.
 attachment:BPMandMuonMonitorFY19.pdf - This document shows the observed
 correlation between the beam position on BPM and Muon Monitor.
 
-# Relevant links
+## Relevant links
 
 Wiki pages created by Tyler:  
 \[\[Muon Monitor Simulations\]\] - details on how to extract data from
@@ -125,7 +135,7 @@ description, units of measure, and calibration formulas
 \[\[Muon Monitors g4numi\]\] - extracting MM data from g4numi
 simulations
 
-# References
+## References
 
 Mostly hardware references, but also discussion of signal performance.
 However, some of this information is out dated, please refer to the

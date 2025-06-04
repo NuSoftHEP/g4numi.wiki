@@ -1,3 +1,0 @@
-# Other Drawing Sources
-
-A random collection of drawings …

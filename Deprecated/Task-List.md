@@ -1,4 +1,9 @@
-# Task List
+- [NumiSoft Tag Release](#numisoft-tag-release)
+  - [FLUGG Branch](#flugg-branch)
+  - [G4NuMI Branch](#g4numi-branch)
+- [Geometry](#geometry)
+- [DK2NU](#dk2nu)
+- [FluxReader](#fluxreader)
 
 ## NumiSoft Tag Release
 
@@ -47,3 +52,4 @@ branch, saves full ancestry information to output ntuples.
 - Status?
 - Draft validation protocol/scheme
 - DK2NU validation
+- Documentation

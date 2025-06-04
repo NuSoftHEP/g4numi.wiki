@@ -1,15 +1,25 @@
-{{toc}}
-
-# How to build the Geant4 code
+- [Alternative Branches / Versions](#alternative-branches--versions)
+  - [main branch in git g4numi repo / minerva branch of CVS](#main-branch-in-git-g4numi-repo--minerva-branch-of-cvs)
+    - [proto1-numix branch](#proto1-numix-branch)
+  - [Intermediate (ie. not final) instructions](#intermediate-ie-not-final-instructions)
+    - [The `proto1-numix` branch `g4numi` executable:](#the-proto1-numix-branch-g4numi-executable)
+    - [Hey, what’s that about `G4Exception`](#hey-whats-that-about-g4exception)
+    - [Building against the `G4NuPhysicsList` package](#building-against-the-g4nuphysicslist-package)
+- [Running g4numi](#running-g4numi)
+  - [Modify g4numi\_jobs.sh](#modify-g4numi_jobssh)
+  - [Running the job on the grid](#running-the-job-on-the-grid)
+    - [Example wrapper\_NOvA\_grid\_g4numi.sh](#example-wrapper_nova_grid_g4numish)
+    - [Using the executable to extract a GDML geometry file](#using-the-executable-to-extract-a-gdml-geometry-file)
+  - [Yet older instructions](#yet-older-instructions)
 
 <div style="font-size:125%; px;color:red;">
 
 Have you checked that you have permission to
-\[\[Access_to_the_repository\|access the repository\]\]?
+[access the repository](Access-to-the-repository)?
 
 </div>
 
-## Alternative Branches / Versions
+# Alternative Branches / Versions
 
 <div style="font-size:125%; px;color:red;">
 
@@ -17,19 +27,19 @@ Take care about which branch you are using.
 
 </div>
 
-### main branch in git g4numi repo / minerva branch of CVS
+## main branch in git g4numi repo / minerva branch of CVS
 
-p((. The <span style="color:red;">`"minerva"`</span> branch has these
+The <span style="color:red;">`"minerva"`</span> branch has these
 instructions: \[\[minerva-sw:G4NuMI_instructions\|Minerva branch
 instructions\]\]
 
-p((. A \[\[copy of Minerva instructions\]\] as of 2021-03-12 in case you
+A \[\[copy of Minerva instructions\]\] as of 2021-03-12 in case you
 don’t have access
 
-p((. Minimalistic instructions for building from the main branch of the
+Minimalistic instructions for building from the main branch of the
 git repo
 
-p((. Execute the following commands:
+Execute the following commands:
 
     <code class="python">
     git clone ssh://p-numi-beam-sim@cdcvs.fnal.gov/cvs/projects/numi-beam-sim-g4numi
