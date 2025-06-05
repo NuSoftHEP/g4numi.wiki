@@ -192,6 +192,8 @@ gpvms and follow the build instructions above.
 
 #### g4numi on AL9 with spack (geant4 11.3.0 only)
 
+The spack build is undergoing development so these steps 
+
     # logon to nova gpvm (we use 01 as an example, but could be any)
     ssh novagpvm01.fnal.gov
     # source nova setup scripts
@@ -201,7 +203,7 @@ gpvms and follow the build instructions above.
 
 #### Submitting jobs to the grid with AL9 g4numi
 
-TODO
+We recommend using the SL7 build for now. Instructions for running on AL9 will be added soon.
 
 #### g4numi in SL7 container
 
