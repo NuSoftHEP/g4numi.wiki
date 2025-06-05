@@ -1,5 +1,4 @@
-## Contents
-- [Contents](#contents)
+## Contents <!-- omit in toc -->
 - [NuMI Beam Simulations](#numi-beam-simulations)
 - [Simulation Modules](#simulation-modules)
 - [Data Products](#data-products)

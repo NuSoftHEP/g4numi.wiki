@@ -1,4 +1,4 @@
-## Contents
+## Contents <!-- omit in toc -->
 - [Access to the modern code](#access-to-the-modern-code)
 - [Access to the older redmine code](#access-to-the-older-redmine-code)
 - [Checking out the code from the old CVS repository](#checking-out-the-code-from-the-old-cvs-repository)

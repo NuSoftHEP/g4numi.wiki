@@ -1,4 +1,4 @@
-## Contents
+## Contents <!-- omit in toc -->
 - [Personnel](#personnel)
 - [Charge](#charge)
 - [Tasks](#tasks)

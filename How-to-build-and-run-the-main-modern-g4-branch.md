@@ -1,4 +1,4 @@
-## Contents
+## Contents <!-- omit in toc -->
 - [Why use main\_modern\_g4?](#why-use-main_modern_g4)
 - [Build the code](#build-the-code)
   - [Setup your environment](#setup-your-environment)
@@ -239,9 +239,8 @@ If you built g4numi in an SL7 container, you will have to adjust the job submiss
     cd $WORKSPACE/g4numi
     export JOBSUB_GROUP=nova
     export EXPERIMENT=nova
-    htgettoken -a htvaultprod.fnal.gov -i $JOBSUB_GROUP
-    # go to the website given from above command and complete authentication
     export JOBSUB_AUTH_METHODS="proxy,token"
-    # before running command below, replace --OS=SL7 option in $WORKPATH/g4numi/ProcessG4NuMI_localprod.py with '"--singularity-image /cvmfs/singularity.opensciencegrid.org/fermilab/fnal-wn-sl7:latest "'
-    python ProcessG4NuMI_localprod.py --pot <desired POT> --outdir $OUTDIR --beamconfig me000z200i --n_jobs <desired njobs> --run <run number>
+    ./ProcessG4NuMI_localprod.py --pot <desired POT> --outdir $OUTDIR --beamconfig me000z200i --n_jobs <desired njobs> --run <run number> --sl7
+    # go to the website given from above command and complete authentication
 
+Your data output and run log should be saved in $OUTDIR. The `sl7` option tells the submission script to run the grid job in an SL7 singularity image.

@@ -1,3 +1,4 @@
+## Contents <!-- omit in toc -->
 - [ACNET Variables](#acnet-variables)
 - [Instructions for Plotting Muon Monitor Data](#instructions-for-plotting-muon-monitor-data)
   - [Utilizing MINOS Data Files](#utilizing-minos-data-files)

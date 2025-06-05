@@ -1,4 +1,4 @@
-## Contents
+## Contents <!-- omit in toc -->
 - [Files in `dk2nu` format](#files-in-dk2nu-format)
   - [Short note on beam configuration file naming](#short-note-on-beam-configuration-file-naming)
 - [Location of shared files](#location-of-shared-files)
