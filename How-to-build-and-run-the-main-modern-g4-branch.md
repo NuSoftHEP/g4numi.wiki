@@ -192,7 +192,7 @@ gpvms and follow the build instructions above.
 
 #### g4numi on AL9 with spack (geant4 11.3.0 only)
 
-The spack build is undergoing development so these steps 
+The spack build is undergoing development so these steps will change at some point.
 
     # logon to nova gpvm (we use 01 as an example, but could be any)
     ssh novagpvm01.fnal.gov
